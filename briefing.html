@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefing Executivo do Projeto (2 Páginas A4)</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/a4-document.css" />
+  <style>
+    /* Ajustes específicos de densidade para garantir exatamente 2 páginas A4 */
+    .briefing-page {
+      padding: 13mm 15mm 12mm 15mm;
+      gap: 11px;
+    }
+
+    .briefing-page p {
+      font-size: 9.6pt;
+      line-height: 1.48;
+      margin-bottom: 7px;
+    }
+
+    .briefing-page .section-header {
+      margin-bottom: 9px;
+      padding-bottom: 4px;
+    }
+
+    .briefing-page .section-header__num,
+    .briefing-page .section-header__title {
+      font-size: 13pt;
+    }
+
+    .briefing-page .cookie-block__head {
+      font-size: 9.5pt;
+      padding: 6px 11px;
+    }
+
+    .briefing-page .cookie-block__body {
+      padding: 8px 11px;
+    }
+
+    .briefing-page ul.clean-list {
+      font-size: 9.3pt;
+      line-height: 1.42;
+      margin: 4px 0 0 0;
+    }
+
+    .briefing-page ul.clean-list li {
+      margin-bottom: 3px;
+    }
+
+    .briefing-page .figure-frame {
+      margin: 4px 0 6px 0;
+      padding: 8px;
+    }
+
+    .briefing-page .figure-caption {
+      margin-top: 5px;
+      font-size: 8.2pt;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior apenas em tela -->
+  <header class="screen-toolbar no-print">
+    <div class="screen-toolbar__info">
+      <span class="screen-toolbar__title">Briefing Executivo — Estritamente 2 Páginas A4</span>
+      <span class="screen-toolbar__hint">
+        Layout travado em duas folhas A4 (210mm × 297mm). Ao salvar PDF, ative "Gráficos de plano de fundo".
+      </span>
+    </div>
+    <div class="screen-toolbar__actions">
+      <button class="btn-print" type="button" onclick="window.print()">
+        Imprimir / Salvar PDF (2 Páginas)
+      </button>
+    </div>
+  </header>
+
+  <main class="doc-wrapper">
+    <!-- ===================================================================
+         PÁGINA 1 DE 2 — VISÃO GERAL, PROBLEMA, SOLUÇÃO E PÚBLICO
+         =================================================================== -->
+    <section class="a4-page briefing-page" aria-label="Briefing Página 1">
+      <header class="briefing-header">
+        <div>
+          <span class="briefing-badge">Briefing Executivo</span>
+          <h1 class="briefing-title">Essa casa é minha</h1>
+          <p class="briefing-subtitle">
+            Regularização fundiária e acesso seguro à energia na Cidade Satélite Íris
+          </p>
+        </div>
+        <div class="briefing-meta-right">
+          <div><strong>Projeto:</strong> EX056</div>
+          <div><strong>Instituição:</strong> UNICAMP / FEEC</div>
+          <div><strong>Local e ano:</strong> Campinas, 2026</div>
+        </div>
+      </header>
+
+      <!-- Visão Geral -->
+      <div>
+        <div class="section-header">
+          <span class="section-header__num">01</span>
+          <h2 class="section-header__title">Visão Geral e Propósito</h2>
+        </div>
+        <div class="cookie-callout" style="margin: 0 0 8px 0;">
+          <div class="cookie-callout__label">Síntese em uma frase</div>
+          <p>
+            Apoiar famílias da Cidade Satélite Íris na regularização da moradia e no acesso seguro e regular à energia elétrica.
+          </p>
+        </div>
+        <p>
+          O projeto combina atendimento às famílias com articulação entre poder público, concessionária, universidades e parceiros privados. A proposta parte de barreiras documentais, socioeconômicas e técnicas que dificultam a regularização da habitação e a formalização do fornecimento de energia.
+        </p>
+      </div>
+
+      <!-- Problema x Solução -->
+      <div>
+        <div class="section-header">
+          <span class="section-header__num">02</span>
+          <h2 class="section-header__title">Problema e Solução Proposta</h2>
+        </div>
+        <div class="grid-2">
+          <div class="cookie-block cookie-block--alert">
+            <div class="cookie-block__head">Problema Identificado</div>
+            <div class="cookie-block__body">
+              <p>
+                Famílias em moradias irregulares ou com vulnerabilidade energética podem enfrentar dificuldades para comprovar endereço e ocupação, regularizar o imóvel e solicitar uma ligação formal de energia.
+              </p>
+              <ul class="clean-list">
+                <li>Instalações precárias podem oferecer riscos e exigir adequações.</li>
+                <li>Custos e trâmites podem limitar o acesso à assistência técnica e jurídica.</li>
+                <li>O passivo ambiental do antigo aterro Pirelli exige atenção ao território.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cookie-block cookie-block--success">
+            <div class="cookie-block__head">Solução Estruturada</div>
+            <div class="cookie-block__body">
+              <p>
+                Uma frente territorial apoia a família da identificação do domicílio até os encaminhamentos de regularização e energia.
+              </p>
+              <ul class="clean-list">
+                <li>Mapeamento com Plus Codes e registro interno Geocrypto.</li>
+                <li>Triagem socioeconômica, orientação jurídica e avaliação técnica.</li>
+                <li>Apoio à REURB-S, à segurança elétrica e à ligação regular.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Público, frentes e resultados esperados -->
+      <div>
+        <div class="section-header">
+          <span class="section-header__num">03</span>
+          <h2 class="section-header__title">Público, atuação e resultados esperados</h2>
+        </div>
+        <div class="grid-3" style="margin-bottom: 10px;">
+          <div class="kpi-card">
+            <div class="kpi-card__kicker">Público prioritário</div>
+            <div class="kpi-card__value">Famílias</div>
+            <p class="kpi-card__desc">Moradores em situação de vulnerabilidade na Cidade Satélite Íris.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__kicker">Frentes de trabalho</div>
+            <div class="kpi-card__value">2</div>
+            <p class="kpi-card__desc">Atendimento territorial e relações institucionais.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__kicker">Objetivo central</div>
+            <div class="kpi-card__value">Moradia + energia</div>
+            <p class="kpi-card__desc">Segurança jurídica e acesso regular e seguro à eletricidade.</p>
+          </div>
+        </div>
+        <div class="cookie-block cookie-block--neutral">
+          <div class="cookie-block__head">Escopo Prioritário de Atuação</div>
+          <div class="cookie-block__body">
+            <p>
+              A atuação pode envolver mapeamento domiciliar, coleta documental, enquadramento jurídico, assistência de arquitetura e engenharia, adequações elétricas, ligação junto à distribuidora e encaminhamento ao CadÚnico e à Tarifa Social de Energia Elétrica, conforme elegibilidade.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="briefing-footer">
+        <span>Essa casa é minha — Projeto EX056</span>
+        <span class="briefing-footer__pill">Página 1 / 2</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 2 DE 2 — ESTRATÉGIA, FLUXO DE EXECUÇÃO E RISCOS
+         =================================================================== -->
+    <section class="a4-page briefing-page" aria-label="Briefing Página 2">
+      <div>
+        <div class="section-header">
+          <span class="section-header__num">04</span>
+          <h2 class="section-header__title">Estratégia de atuação</h2>
+        </div>
+        <div class="grid-2">
+          <div class="cookie-block">
+            <div class="cookie-block__head">1ª frente — atendimento às famílias</div>
+            <div class="cookie-block__body">
+              <ul class="clean-list">
+                <li>Mapear domicílios e registrar sua localização para uso interno.</li>
+                <li>Realizar triagem documental, socioeconômica e jurídica.</li>
+                <li>Orientar vistorias, adequações habitacionais e segurança elétrica.</li>
+                <li>Apoiar os encaminhamentos de regularização e ligação de energia.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cookie-block cookie-block--neutral">
+            <div class="cookie-block__head">2ª frente — articulação institucional</div>
+            <div class="cookie-block__body">
+              <ul class="clean-list">
+                <li>Construir cooperação com Prefeitura, distribuidora e comunidade.</li>
+                <li>Conectar universidades, pesquisa e assistência técnica.</li>
+                <li>Mobilizar parcerias privadas e possíveis fontes de financiamento.</li>
+                <li>Articular governança, mediação socioambiental e continuidade.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fluxo de execução resumido -->
+      <div>
+        <div class="section-header">
+          <span class="section-header__num">05</span>
+          <h2 class="section-header__title">Fluxo de execução</h2>
+        </div>
+        <table class="booktabs-table" style="margin: 4px 0 8px 0; font-size: 9pt;">
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Atuação prevista</th>
+              <th>Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mapear</strong></td>
+              <td>Localização e registro interno dos domicílios.</td>
+              <td>Equipe de campo e comunidade.</td>
+            </tr>
+            <tr>
+              <td><strong>Triar</strong></td>
+              <td>Documentos, renda e enquadramento jurídico.</td>
+              <td>Moradores, canais comunitários e equipe social/jurídica.</td>
+            </tr>
+            <tr>
+              <td><strong>Avaliar</strong></td>
+              <td>Condições da moradia e instalações elétricas.</td>
+              <td>Arquitetura, engenharia e órgãos competentes.</td>
+            </tr>
+            <tr>
+              <td><strong>Encaminhar</strong></td>
+              <td>Regularização, ligação e acesso a programas sociais.</td>
+              <td>Prefeitura, distribuidora e rede de proteção social.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="cookie-block">
+          <div class="cookie-block__head">Benefícios esperados</div>
+          <div class="cookie-block__body">
+            <p>Mais segurança jurídica e elétrica, acesso facilitado a serviços e programas sociais e maior participação comunitária na transição energética.</p>
+          </div>
+        </div>
+        <div class="cookie-block cookie-block--neutral">
+          <div class="cookie-block__head">Condições e riscos a acompanhar</div>
+          <div class="cookie-block__body">
+            <p>Trâmites públicos demorados, restrições ambientais no entorno do aterro Pirelli, coordenação entre vários parceiros e custos de obras podem afetar a execução. A adesão também depende de diálogo claro sobre tarifas, taxas e benefícios.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="briefing-footer">
+        <span>Essa casa é minha — Projeto EX056</span>
+        <span class="briefing-footer__pill">Página 2 / 2</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
