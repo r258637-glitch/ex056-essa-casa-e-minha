@@ -1,0 +1,79 @@
+/* ==========================================================================
+   TOKENS DE DESIGN (Sistema Visual inspirado no Cookie Beamer Theme)
+   --------------------------------------------------------------------------
+   Por que usar variáveis CSS (:root)?
+   Centralizar cores, fontes, espaçamentos e raios de borda em um único
+   arquivo garante que o Documento Principal, o Briefing de 2 Páginas,
+   a Apresentação e o Canvas falem a mesma "língua visual".
+   Alterar --accent-primary aqui atualiza todo o projeto de uma vez.
+   ========================================================================== */
+
+:root {
+  /* --- 1. Superfícies e Fundos (Tom creme suave do Cookie Theme) --- */
+  --bg-paper: #FAF9F5;        /* Fundo principal creme claro — reduz cansaço visual */
+  --bg-surface: #FFFFFF;      /* Cartões e blocos elevados */
+  --bg-desk: #E5E7EB;         /* Fundo da área de visualização na tela (fora do A4) */
+  --bg-muted: #F3F4F6;        /* Áreas secundárias / cabeçalhos neutros */
+
+  /* --- 2. Tipografia e Contraste --- */
+  --ink-primary: #1E2430;     /* Texto principal (grafite escuro de alto contraste) */
+  --ink-secondary: #4B5563;   /* Texto de apoio / parágrafos secundários */
+  --ink-muted: #6B7280;       /* Legendas, subtítulos e metadados */
+  --ink-on-accent: #FFFFFF;   /* Texto branco sobre fundos azuis */
+
+  /* --- 3. Cor de Destaque Principal (Azul Cobalto Cookie) --- */
+  --accent-primary: #2563EB;       /* Azul cobalto principal */
+  --accent-primary-dark: #1D4ED8;  /* Azul mais profundo para gradientes e hover */
+  --accent-primary-soft: #E8EEFC;  /* Azul bem claro para cabeçalhos de blocos e tags */
+  --accent-primary-tint: #F4F7FE;  /* Fundo suave para blocos de destaque */
+
+  /* --- 4. Cores Semânticas para Blocos e Pilares do Canvas --- */
+  /* Infraestrutura / Parcerias / Atividades / Recursos */
+  --teal-accent: #0F766E;
+  --teal-header: #CCFBF1;
+  --teal-bg: #F2FBF9;
+
+  /* Oferta / Proposta de Valor */
+  --indigo-accent: #2563EB;
+  --indigo-header: #DBEAFE;
+  --indigo-bg: #F3F7FF;
+
+  /* Clientes / Relacionamento / Canais */
+  --amber-accent: #B45309;
+  --amber-header: #FEF3C7;
+  --amber-bg: #FFFBEB;
+
+  /* Custos / Alertas */
+  --rose-accent: #BE123C;
+  --rose-header: #FFE4E6;
+  --rose-bg: #FFF5F6;
+
+  /* Receitas / Exemplos / Sucesso */
+  --emerald-accent: #15803D;
+  --emerald-header: #DCFCE7;
+  --emerald-bg: #F2FBF5;
+
+  /* --- 5. Bordas, Sombras e Raios --- */
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sheet: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  /* --- 6. Tipografia --- */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* --- 7. Escala de Espaçamento --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}

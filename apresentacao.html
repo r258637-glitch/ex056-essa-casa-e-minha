@@ -712,10 +712,11 @@
     .g-segmentos  { grid-column: 9 / 11; grid-row: 1 / 3; }
     .g-custos     { grid-column: 1 / 6;  grid-row: 3 / 4; }
     .g-receitas   { grid-column: 6 / 11; grid-row: 3 / 4; }
+    .g-custos .canvas-btn__list,
     .g-receitas .canvas-btn__list {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 16px;
+      gap: 6px 14px;
     }
 
     .inspector-kicker {
@@ -1105,6 +1106,118 @@
       font-weight: 800;
       color: var(--ink-primary);
     }
+
+    /* Ajustes de legibilidade (alvo direto em `li` para preencher quase toda a tela) */
+    .slide-body--content {
+      padding: 24px 56px 20px 56px !important;
+      justify-content: center !important;
+    }
+    .slide-content-list--motivation { gap: 26px !important; }
+    .slide-content-list--motivation li {
+      font-size: 52px !important;
+      line-height: 1.35 !important;
+    }
+    .slide-content-list--objectives { gap: 36px !important; }
+    .slide-content-list--objectives li {
+      font-size: 42px !important;
+      line-height: 1.32 !important;
+    }
+    .slide-content-list--legal { gap: 26px !important; }
+    .slide-content-list--legal li {
+      font-size: 34px !important;
+      line-height: 1.32 !important;
+    }
+    .slide-content-list--technical { gap: 30px !important; }
+    .slide-content-list--technical li {
+      font-size: 35px !important;
+      line-height: 1.32 !important;
+    }
+    .slide-content-list--technical-single li {
+      font-size: 44px !important;
+      line-height: 1.35 !important;
+    }
+    .slide-content-list--valuation { gap: 34px !important; }
+    .slide-content-list--valuation li {
+      font-size: 40px !important;
+      line-height: 1.34 !important;
+    }
+    .slide-content-list--conclusion li {
+      font-size: 54px !important;
+      line-height: 1.35 !important;
+      font-weight: 400 !important;
+    }
+
+    .canvas-btn__head {
+      padding: 8px 11px !important;
+      font-size: 17.5px !important;
+      line-height: 1.15 !important;
+    }
+    .canvas-btn__num {
+      font-size: 12.5px !important;
+    }
+    .canvas-btn__list {
+      flex: 1;
+      justify-content: space-evenly;
+      padding: 8px 11px !important;
+      gap: 4px !important;
+    }
+    .g-parcerias .canvas-btn__list { font-size: 17px !important; line-height: 1.28 !important; }
+    .g-atividades .canvas-btn__list { font-size: 16.5px !important; line-height: 1.28 !important; }
+    .g-recursos .canvas-btn__list { font-size: 13.8px !important; line-height: 1.24 !important; }
+    .g-propostas .canvas-btn__list { font-size: 15.2px !important; line-height: 1.24 !important; }
+    .g-relaciona .canvas-btn__list { font-size: 17.5px !important; line-height: 1.32 !important; }
+    .g-canais .canvas-btn__list { font-size: 19.5px !important; line-height: 1.35 !important; }
+    .g-segmentos .canvas-btn__list { font-size: 17px !important; line-height: 1.3 !important; }
+    .g-custos .canvas-btn__list { font-size: 14.5px !important; line-height: 1.25 !important; gap: 3px 12px !important; align-content: center; }
+    .g-receitas .canvas-btn__list { font-size: 17px !important; line-height: 1.3 !important; align-content: center; }
+
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      html, body {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #FAF9F5 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .deck-controls,
+      .overview-overlay,
+      .canvas-zoom-modal {
+        display: none !important;
+      }
+      .deck-viewport {
+        display: block !important;
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .deck-stage {
+        transform: none !important;
+        width: 1280px !important;
+        height: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1277,38 +1390,54 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 8: PLANO TÉCNICO E ECONÔMICO (PÁGINA 1 DE 2)
+           SLIDE 8: PLANO TÉCNICO E ECONÔMICO (PÁGINA 1 DE 3)
            ================================================================= -->
-      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 1 de 2">
+      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 1 de 3">
         <header class="slide-header">
           <span class="slide-header__num">5</span>
           <h2 class="slide-header__title">Plano técnico e econômico</h2>
-          <span class="slide-header__page">1 / 2</span>
+          <span class="slide-header__page">1 / 3</span>
         </header>
         <div class="slide-body slide-body--content">
-          <ol class="slide-content-list slide-content-list--technical">
-            <li><strong>1. Mapeamento Territorial e Registro Cadastral Interno (Plus Codes e Geocrypto):</strong> A equipe de campo realiza o levantamento georreferenciado dos domicílios na Cidade Satélite Íris, atribuindo a cada unidade um código espacial aberto (Plus Code) vinculado a um registro criptográfico imutável (Geocrypto). Esse procedimento gera uma &quot;escritura digital&quot; de uso interno que comprova a localização e a ocupação do imóvel em áreas sem CEP oficial, servindo de base documental para as etapas seguintes.</li>
-            <li><strong>2. Triagem Socioeconômica e Enquadramento Jurídico:</strong> Por meio de atendimento presencial nos canais comunitários (Progen e associações de bairro), a equipe jurídica e social realiza a coleta documental dos moradores e avalia a renda familiar. O objetivo é enquadrar o domicílio na modalidade de Regularização Fundiária Urbana de Interesse Social (REURB-S — Lei Federal nº 13.465/2017, AL22), assegurando isenção de custas cartorárias e assistência jurídica e técnica gratuita (CF/88 — AL20; Lei nº 11.888/2008 — AL21).</li>
-            <li><strong>3. Vistoria Técnica e Conformação Edilícia (Planta e Habite-se / CCO):</strong> Profissionais de arquitetura e engenharia civil realizam a inspeção estrutural da moradia, elaboram a planta simplificada do imóvel e verificam a segurança construtiva e ambiental (considerando a Linha de Base Ambiental da região — AL8). Quando necessário, orientam adequações mínimas para a emissão do Certificado de Conclusão de Obra (CCO / Habite-se) ou para o enquadramento no Programa de Regularização Social de Construções Clandestinas e Irregulares de Campinas (LC Municipal nº 492/2024 — AL23), culminando na titulação da posse/propriedade.</li>
-          </ol>
+          <ul class="slide-content-list slide-content-list--technical">
+            <li><strong>Mapeamento Territorial e Registro Cadastral Interno (Plus Codes e Geocrypto):</strong> Georreferenciação domiciliar por atribuição de Plus Code vinculado a Geocrypto, gerando uma escritura digital.</li>
+            <li><strong>Triagem Socioeconômica e Enquadramento Jurídico:</strong> Coleta documental e avaliação econômica dos moradores para gerar isenção de custos e assistência jurídica e técnica gratuita.</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 9: PLANO TÉCNICO E ECONÔMICO (PÁGINA 2 DE 2)
+           SLIDE 9: PLANO TÉCNICO E ECONÔMICO (PÁGINA 2 DE 3)
            ================================================================= -->
-      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 2 de 2">
+      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 2 de 3">
         <header class="slide-header">
           <span class="slide-header__num">5</span>
           <h2 class="slide-header__title">Plano técnico e econômico</h2>
-          <span class="slide-header__page">2 / 2</span>
+          <span class="slide-header__page">2 / 3</span>
         </header>
         <div class="slide-body slide-body--content">
-          <ol class="slide-content-list slide-content-list--technical" start="4">
-            <li><strong>4. Adequação das Instalações Elétricas Internas e Padrão de Entrada:</strong> A equipe de engenharia elétrica avalia a fiação interna e o ponto de entrega do domicílio, substituindo ligações precárias por um padrão de entrada seguro e conforme as normas técnicas da distribuidora e da REN ANEEL nº 1.000/2021 (AL24). Nessa fase, podem ser mobilizados recursos do Programa de Eficiência Energética (PEE — Lei nº 9.991/2000) para substituição de equipamentos ineficientes e redução de riscos de incêndios e choques elétricos.</li>
-            <li><strong>5. Ligação Regular à Rede e Inclusão em Programas Sociais e Geração Compartilhada:</strong> Com a documentação fundiária ou o protocolo oficial de regularização emitido pelo município, solicita-se à distribuidora a ligação nova e a titularidade da conta de luz em nome do morador. Simultaneamente, a família é encaminhada para atualização no CadÚnico, garantindo o acesso automático à Tarifa Social de Energia Elétrica (TSEE — Lei nº 12.212/2010) e à proteção contra corte para dependentes de equipamentos médicos (AL24). Com o medidor regularizado, o domicílio torna-se apto a receber créditos de energia solar compartilhada (Lei nº 14.300/2022 — AL19).</li>
-          </ol>
+          <ul class="slide-content-list slide-content-list--technical-single">
+            <li><strong>Vistoria Técnica e Conformação Edilícia (Planta e Habite-se / CCO):</strong> Inspeção estrutural da moradia para elaborar a planta simplificada do imóvel orientando as adequações para a emissão do CCO/Habite-se, culminando na titulação da posse/propriedade.</li>
+          </ul>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10: PLANO TÉCNICO E ECONÔMICO (PÁGINA 3 DE 3)
+           ================================================================= -->
+      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 3 de 3">
+        <header class="slide-header">
+          <span class="slide-header__num">5</span>
+          <h2 class="slide-header__title">Plano técnico e econômico</h2>
+          <span class="slide-header__page">3 / 3</span>
+        </header>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--technical">
+            <li><strong>Adequação das Instalações Elétricas Internas e Padrão de Entrada:</strong> Equipe de engenharia elétrica atua para regularizar a fiação interna e o ponto de entrega do domicílio garantindo também a segurança da instalação.</li>
+            <li><strong>Ligação Regular à Rede e Inclusão em Programas Sociais e Geração Compartilhada:</strong> Regularização e titularização para a nova ligação, permitindo o acesso à Tarifa Social de Energia Elétrica e aferição adequada.</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
@@ -1544,12 +1673,8 @@
           const sec = slide.dataset.section || '';
           footer.innerHTML = `
             <div class="slide-footer__track"><div class="slide-footer__fill" style="width:${pct}%"></div></div>
-            <div class="slide-footer__left">
-              <span>FEEC-UNICAMP</span>
-              <span>Essa casa é minha</span>
-            </div>
+            <div class="slide-footer__left"></div>
             <div class="slide-footer__right">
-              <span>${sec}</span>
               <span class="slide-footer__count">${idx + 1} / ${total}</span>
             </div>
           `;

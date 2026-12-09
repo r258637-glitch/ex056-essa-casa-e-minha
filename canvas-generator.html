@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Estático — Modelo de Negócio</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1400px;
+      height: 840px;
+      overflow: hidden;
+      background: var(--bg-paper);
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas-stage {
+      width: 1400px;
+      height: 840px;
+      padding: 24px 28px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-paper);
+    }
+
+    .canvas-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .canvas-topbar__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .canvas-topbar__pill {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .canvas-topbar__title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .canvas-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot--infra::before { background: var(--teal-accent); }
+    .legend-dot--offer::before { background: var(--indigo-accent); }
+    .legend-dot--client::before { background: var(--amber-accent); }
+    .legend-dot--cost::before { background: var(--rose-accent); }
+    .legend-dot--rev::before { background: var(--emerald-accent); }
+
+    /* Grid 10x3 idêntico à estrutura do Business Model / Lean Canvas */
+    .bmc-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: 1fr 1fr 0.56fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .bmc-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bmc-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .bmc-card__num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .bmc-card__body {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+    }
+
+    .bmc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bmc-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.32;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .bmc-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .bmc-prose {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.44;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .bmc-connector {
+      align-self: center;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-accent);
+      background: var(--amber-header);
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+      margin: 4px 0;
+    }
+
+    .segment-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.8px;
+      line-height: 1.38;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .cost-pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cost-text {
+      font-size: 14.2px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .rev-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+
+    .rev-grid li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .rev-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-accent);
+    }
+
+    /* --- Temas de Cores por Pilar --- */
+    .pillar-infra {
+      background: var(--teal-bg);
+      border-color: #99F6E4;
+    }
+    .pillar-infra .bmc-card__head {
+      background: var(--teal-header);
+      color: #115E59;
+    }
+    .pillar-infra .bmc-card__num { color: var(--teal-accent); }
+    .pillar-infra .bmc-list li::before { background: var(--teal-accent); }
+
+    .pillar-offer {
+      background: var(--indigo-bg);
+      border-color: #BFDBFE;
+    }
+    .pillar-offer .bmc-card__head {
+      background: var(--indigo-header);
+      color: #1E40AF;
+    }
+    .pillar-offer .bmc-card__num { color: var(--indigo-accent); }
+    .pillar-offer .bmc-list li::before { background: var(--indigo-accent); }
+
+    .pillar-client {
+      background: var(--amber-bg);
+      border-color: #FDE68A;
+    }
+    .pillar-client .bmc-card__head {
+      background: var(--amber-header);
+      color: #92400E;
+    }
+    .pillar-client .bmc-card__num { color: var(--amber-accent); }
+    .pillar-client .bmc-list li::before { background: var(--amber-accent); }
+
+    .pillar-cost {
+      background: var(--rose-bg);
+      border-color: #FECDD3;
+    }
+    .pillar-cost .bmc-card__head {
+      background: var(--rose-header);
+      color: #9F1239;
+    }
+    .pillar-cost .bmc-card__num { color: var(--rose-accent); }
+
+    .pillar-rev {
+      background: var(--emerald-bg);
+      border-color: #BBF7D0;
+    }
+    .pillar-rev .bmc-card__head {
+      background: var(--emerald-header);
+      color: #166534;
+    }
+    .pillar-rev .bmc-card__num { color: var(--emerald-accent); }
+
+    /* Posicionamento exato das 9 caixas no Grid 10x3 */
+    .pos-parcerias   { grid-column: 1 / 3;  grid-row: 1 / 3; }
+    .pos-atividades  { grid-column: 3 / 5;  grid-row: 1 / 2; }
+    .pos-recursos    { grid-column: 3 / 5;  grid-row: 2 / 3; }
+    .pos-propostas   { grid-column: 5 / 7;  grid-row: 1 / 3; }
+    .pos-relaciona   { grid-column: 7 / 9;  grid-row: 1 / 2; }
+    .pos-canais      { grid-column: 7 / 9;  grid-row: 2 / 3; }
+    .pos-segmentos   { grid-column: 9 / 11; grid-row: 1 / 3; }
+    .pos-custos      { grid-column: 1 / 6;  grid-row: 3 / 4; }
+    .pos-receitas    { grid-column: 6 / 11; grid-row: 3 / 4; }
+  </style>
+</head>
+<body>
+  <main class="canvas-stage">
+    <header class="canvas-topbar">
+      <div class="canvas-topbar__left">
+        <span class="canvas-topbar__pill">Modelo Visual</span>
+        <h1 class="canvas-topbar__title">Canvas do Projeto</h1>
+      </div>
+      <div class="canvas-legend">
+        <span class="legend-dot legend-dot--infra">Infraestrutura</span>
+        <span class="legend-dot legend-dot--offer">Oferta</span>
+        <span class="legend-dot legend-dot--client">Clientes</span>
+        <span class="legend-dot legend-dot--cost">Custos</span>
+        <span class="legend-dot legend-dot--rev">Receitas</span>
+      </div>
+    </header>
+
+    <section class="bmc-grid">
+      <!-- 1. Parcerias-Chaves -->
+      <article class="bmc-card pillar-infra pos-parcerias">
+        <div class="bmc-card__head">
+          <span>Parcerias-Chaves</span>
+          <span class="bmc-card__num">01</span>
+        </div>
+        <div class="bmc-card__body">
+          <ul class="bmc-list">
+            <li>Prefeitura</li>
+            <li>Universidades</li>
+            <li>Montadoras de carros</li>
+            <li>ONGs</li>
+            <li>Techs</li>
+            <li>Bancos</li>
+            <li>Distribuidoras</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 2. Atividade-Chave -->
+      <article class="bmc-card pillar-infra pos-atividades">
+        <div class="bmc-card__head">
+          <span>Atividade-Chave</span>
+          <span class="bmc-card__num">02</span>
+        </div>
+        <div class="bmc-card__body">
+          <ul class="bmc-list">
+            <li>Geocódigo</li>
+            <li>Consultoria legal para regularização</li>
+            <li>Engenharia civil, arquitetura e elétrica para regularização</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. Recursos-Chave -->
+      <article class="bmc-card pillar-infra pos-recursos">
+        <div class="bmc-card__head">
+          <span>Recursos-Chave</span>
+          <span class="bmc-card__num">03</span>
+        </div>
+        <div class="bmc-card__body">
+          <ul class="bmc-list">
+            <li>Consultores Legais</li>
+            <li>Agentes Sociais</li>
+            <li>Arquitetura/Eng. Civil</li>
+            <li>Marketing e prospecção socioeconômica</li>
+            <li>Gestão do DB</li>
+            <li>Transportadoras</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 4. Propostas de valor -->
+      <article class="bmc-card pillar-offer pos-propostas">
+        <div class="bmc-card__head">
+          <span>Propostas de valor</span>
+          <span class="bmc-card__num">04</span>
+        </div>
+        <div class="bmc-card__body">
+          <ul class="bmc-list">
+            <li>PlusCode e remetente</li>
+            <li>Acesso regular ao imóvel</li>
+            <li>Acesso a programa sociais de gratuidade</li>
+            <li>Segurança elétrica</li>
+            <li>Coleta de dados</li>
+            <li>Living Lab</li>
+            <li>Estágios</li>
+            <li>Incentivos Fiscais</li>
+            <li>Produtividade Populacional</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 5. Relacionamentos -->
+      <article class="bmc-card pillar-client pos-relaciona">
+        <div class="bmc-card__head">
+          <span>Relacionamentos</span>
+          <span class="bmc-card__num">05</span>
+        </div>
+        <div class="bmc-card__body">
+          <p class="bmc-prose">
+            Atendimento personalizado (pessoal) mirando na percepção sobre o direito à propriedade e segurança jurídica
+          </p>
+        </div>
+      </article>
+
+      <!-- 6. Canais -->
+      <article class="bmc-card pillar-client pos-canais">
+        <div class="bmc-card__head">
+          <span>Canais</span>
+          <span class="bmc-card__num">06</span>
+        </div>
+        <div class="bmc-card__body">
+          <ul class="bmc-list">
+            <li>Associações de bairro</li>
+            <li>Organizações sociais</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 7. Segmentos de clientes -->
+      <article class="bmc-card pillar-client pos-segmentos">
+        <div class="bmc-card__head">
+          <span>Segmentos de clientes</span>
+          <span class="bmc-card__num">07</span>
+        </div>
+        <div class="bmc-card__body" style="justify-content: center; gap: 10px;">
+          <div class="segment-box">
+            Pessoas em moradia regular buscando acesso à eletricidade
+          </div>
+          <div class="bmc-connector">e</div>
+          <div class="segment-box">
+            Pessoas em moradia regular ou irregular buscando todos as seguranças
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Estruturas de custos -->
+      <article class="bmc-card pillar-cost pos-custos">
+        <div class="bmc-card__head">
+          <span>Estruturas de custos</span>
+          <span class="bmc-card__num">08</span>
+        </div>
+        <div class="bmc-card__body" style="justify-content: center;">
+          <p class="cost-text">
+            Salário, Transporte, Taxas Legais, Custos de reforma, Custos Operacionais (ex. Recursos-Chave).
+          </p>
+        </div>
+      </article>
+
+      <!-- 9. Fluxos de receitas -->
+      <article class="bmc-card pillar-rev pos-receitas">
+        <div class="bmc-card__head">
+          <span>Fluxos de receitas</span>
+          <span class="bmc-card__num">09</span>
+        </div>
+        <div class="bmc-card__body" style="justify-content: center;">
+          <ul class="rev-grid">
+            <li>Prefeituras / Governos</li>
+            <li>Bancos e Empresas Parceiras</li>
+            <li>Data Brokers</li>
+            <li>Universidades Parceiras</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
