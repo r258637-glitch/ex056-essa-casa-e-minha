@@ -35,10 +35,10 @@ Nos elementos, usamos `background: var(--bg-paper);` e `color: var(--ink-primary
 O olho humano lê por contraste de **tamanho**, **peso** (`font-weight`) e **espaçamento**:
 - **Nos documentos A4 (`documento_principal.html` e `briefing.html`):**
   - Títulos de capa: `28pt` (`font-weight: 800`)
-  - Documento principal: capítulos em `18pt`, subseções em `14.5pt` e corpo em `12pt`.
+  - Documento principal: capítulos em `18pt`, subseções em `14.5pt` e corpo em `12pt`, preto, com recuo de primeira linha e parágrafos separados conforme o DOCX.
   - Briefing: títulos de seção em `13pt` e corpo em `9.6pt` para caber em duas páginas.
 - **Na apresentação (`apresentacao.html`):**
-  - Projetores exigem **pouco texto e letra grande**: títulos em `36px–56px` e bullets em `25px–26px`, com no máximo 2–3 tópicos curtos por bloco.
+  - Projetores exigem **pouco texto e letra grande**: títulos em `36px–56px` e bullets entre `22px` (trechos técnicos extensos) e `38px` (conclusão).
 
 ### C) Flexbox vs. CSS Grid (Quando usar cada um)
 1. **Flexbox (`display: flex`) — 1 dimensão (linha OU coluna):**
@@ -68,25 +68,25 @@ O olho humano lê por contraste de **tamanho**, **peso** (`font-weight`) e **esp
 
 ### F) Estrutura da apresentação
 
-A apresentação mantém uma capa e uma agenda, seguidas por dez páginas de conteúdo:
+A apresentação tem 11 slides: capa, agenda e nove páginas de conteúdo:
 
 1. Motivação (1 página)
 2. Objetivos (1 página)
 3. Arcabouço legal (2 páginas)
-4. Plano de negócios (2 páginas)
-5. Canvas do Projeto (1 página)
-6. Plano técnico e econômico (2 páginas)
+4. Canvas do Projeto (1 página)
+5. Plano técnico e econômico (2 páginas)
+6. Valoração do projeto (1 página)
 7. Conclusão (1 página)
 
-As páginas sem conteúdo usam o contêiner `div.slide-body.slide-placeholder`. Para preenchê-las, substitua apenas o conteúdo interno de `.placeholder-space`, mantendo o cabeçalho, o rodapé e a estrutura `<section class="slide">`. A página Canvas e seus dados são separados e devem ser alterados somente quando essa edição for solicitada.
+Os tópicos ficam em listas dentro de `.slide-body--content`; os trechos técnicos extensos usam `.slide-content-list--technical` para manter o texto legível sem ultrapassar o slide. O Canvas e seus dados continuam separados e são editados em `CANVAS_BLOCKS`.
 
 ---
 
 ## 3. Como Editar a Apresentação com Segurança
 
 1. Abra a pasta `ex056` no Visual Studio Code e abra `apresentacao.html`.
-2. Pressione **Ctrl+F** e procure a frase que aparece no slide que deseja alterar.
-3. Altere somente o texto entre as tags HTML. Preserve as tags, classes e atributos ao redor do texto; eles controlam o layout e a navegação.
+2. Pressione **Ctrl+F** e procure o título do slide ou o texto do tópico que deseja alterar.
+3. Edite o texto dentro do `<li>` correspondente. Preserve as tags, classes e atributos ao redor do texto; eles controlam o tamanho, o espaçamento e a navegação.
 4. Salve com **Ctrl+S** e atualize a aba do navegador. Use as setas para navegar, **G** para a visão geral e **F** para tela cheia.
 
 No final do arquivo, `CANVAS_BLOCKS` reúne os itens (`items`) e as notas do apresentador (`note`) dos nove blocos interativos. Edite esses campos somente quando for alterar o conteúdo do Canvas; não é necessário mexer no código de navegação ou nos estilos para trocar textos.

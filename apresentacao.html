@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apresentação do Projeto — Modelo Interativo</title>
+  <title>Essa casa é minha — Projeto EX056</title>
   <link rel="stylesheet" href="styles/tokens.css" />
   <style>
     *,
@@ -40,6 +40,7 @@
     .deck-stage {
       width: 1280px;
       height: 720px;
+      flex: none;
       position: relative;
       transform-origin: center center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -297,11 +298,12 @@
       font-weight: 700;
       color: var(--ink-primary);
       margin: 0 0 6px 0;
+      line-height: 1.28;
     }
 
     .cover-meta {
       font-size: 19px;
-      color: var(--ink-muted);
+      color: var(--ink-primary);
       line-height: 1.5;
       margin: 0;
     }
@@ -492,6 +494,80 @@
     .big-list li::marker {
       color: var(--accent-primary);
       font-weight: 800;
+    }
+
+    .slide-body--content {
+      padding: 26px 72px 28px;
+      justify-content: center;
+    }
+
+    .slide-content-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .slide-content-list li {
+      position: relative;
+      padding-left: 42px;
+      color: var(--ink-primary);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .slide-content-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.48em;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .slide-content-list--motivation li {
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .slide-content-list--objectives li {
+      font-size: 29px;
+      line-height: 1.32;
+    }
+
+    .slide-content-list--legal {
+      gap: 22px;
+    }
+
+    .slide-content-list--legal li {
+      font-size: 25px;
+      line-height: 1.32;
+    }
+
+    .slide-content-list--technical {
+      gap: 14px;
+    }
+
+    .slide-content-list--technical li {
+      font-size: 22px;
+      line-height: 1.27;
+    }
+
+    .slide-content-list--valuation li {
+      font-size: 28px;
+      line-height: 1.34;
+    }
+
+    .slide-content-list--conclusion li {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.24;
     }
 
     .big-text {
@@ -1040,16 +1116,20 @@
            ================================================================= -->
       <section class="slide slide-cover is-active" data-section="Abertura" data-title="Capa">
         <div class="slide-cover__left">
-          <p class="cover-kicker">Apresentação do Projeto</p>
-          <h1 class="cover-title">Lorem Ipsum Dolor Sit Amet</h1>
+          <h1 class="cover-title">Essa casa é minha</h1>
           <p class="cover-subtitle">
-            Consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+            Regularização da documentação legal para domicílios em uma habitação urbana com baixa renda
           </p>
           <div class="cover-bar"></div>
-          <p class="cover-author">Nome Sobrenome &amp; Equipe</p>
+          <p class="cover-author">
+            Bruno Yuji Kobaiashi Marques - RA: 232538<br />
+            Don Francesco de Oliveira Danino - RA: 231799<br />
+            Renan Andrade Dantas - RA: 258637<br />
+            Gabriel Pedroso Duarte - RA: 256952
+          </p>
           <p class="cover-meta">
-            Instituição / Organização<br />
-            Cidade, UF &nbsp;/&nbsp; Dezembro de 2026
+            FEEC-UNICAMP<br />
+            Campinas, SP
           </p>
         </div>
         <div class="slide-cover__wedge"></div>
@@ -1069,9 +1149,9 @@
             <li><span class="agenda-list__num">1</span><span>Motivação</span></li>
             <li><span class="agenda-list__num">2</span><span>Objetivos</span></li>
             <li><span class="agenda-list__num">3</span><span>Arcabouço legal</span></li>
-            <li><span class="agenda-list__num">4</span><span>Plano de negócios</span></li>
-            <li><span class="agenda-list__num">5</span><span>Canvas do Projeto</span></li>
-            <li><span class="agenda-list__num">6</span><span>Plano técnico e econômico</span></li>
+            <li><span class="agenda-list__num">4</span><span>Canvas do Projeto</span></li>
+            <li><span class="agenda-list__num">5</span><span>Plano técnico e econômico</span></li>
+            <li><span class="agenda-list__num">6</span><span>Valoração do projeto</span></li>
             <li><span class="agenda-list__num">7</span><span>Conclusão</span></li>
           </ol>
         </div>
@@ -1085,8 +1165,13 @@
           <span class="slide-header__num">1</span>
           <h2 class="slide-header__title">Motivação</h2>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--motivation">
+            <li>Insegurança jurídica</li>
+            <li>Insegurança elétrica</li>
+            <li>Invisibilidade para prefeitura</li>
+            <li>Invisibilidade para distribuidora</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
@@ -1099,8 +1184,11 @@
           <span class="slide-header__num">2</span>
           <h2 class="slide-header__title">Objetivos</h2>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--objectives">
+            <li>B2G para acelerar o processo de regularização de moradias e acesso a energia regular em uma comunidade com baixa renda.</li>
+            <li>Conectar os recursos e benefícios possíveis com o cenário regulatório e de incentivo à pesquisa com universidades e entes privados.</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
@@ -1114,8 +1202,12 @@
           <h2 class="slide-header__title">Arcabouço legal</h2>
           <span class="slide-header__page">1 / 2</span>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--legal">
+            <li><strong>TSEE</strong> - descontos de até 100% na conta de luz para famílias de baixa renda (Lei 12.212/2010);</li>
+            <li><strong>ANEEL 1000/2021</strong> - garantia da não interrupção do fornecimento de energia para famílias com membros dependentes de equipamentos elétricos;</li>
+            <li><strong>PEE</strong> - exigência de que as distribuidoras apliquem recursos em ações de eficiência energética para populações de baixa renda (Lei 9991/2000);</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
@@ -1129,48 +1221,21 @@
           <h2 class="slide-header__title">Arcabouço legal</h2>
           <span class="slide-header__page">2 / 2</span>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--legal">
+            <li><strong>Luz para todos</strong> - extensão da infraestrutura elétrica visando a universalização do acesso à energia elétrica para populações rurais e/ou isoladas.</li>
+            <li>Descontos escalonados para famílias inscritas no CadÚnico com renda per capita de até meio salário mínimo, desconto de 100% para indígenas e quilombolas.</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 7: PLANO DE NEGÓCIOS (PÁGINA 1 DE 2)
+           SLIDE 7: CANVAS DINÂMICO (Duplo clique para explicar cada bloco)
            ================================================================= -->
-      <section class="slide" data-section="Plano de negócios" data-title="Plano de negócios — página 1 de 2">
-        <header class="slide-header">
-          <span class="slide-header__num">4</span>
-          <h2 class="slide-header__title">Plano de negócios</h2>
-          <span class="slide-header__page">1 / 2</span>
-        </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
-        </div>
-        <footer class="slide-footer"></footer>
-      </section>
-
-      <!-- =================================================================
-           SLIDE 8: PLANO DE NEGÓCIOS (PÁGINA 2 DE 2)
-           ================================================================= -->
-      <section class="slide" data-section="Plano de negócios" data-title="Plano de negócios — página 2 de 2">
-        <header class="slide-header">
-          <span class="slide-header__num">4</span>
-          <h2 class="slide-header__title">Plano de negócios</h2>
-          <span class="slide-header__page">2 / 2</span>
-        </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
-        </div>
-        <footer class="slide-footer"></footer>
-      </section>
-
-      <!-- =================================================================
-           SLIDE 9: CANVAS DINÂMICO (Duplo clique para explicar cada bloco)
-           ================================================================= -->
-      <section class="slide" data-section="Modelo" data-title="Canvas do Projeto">
+      <section class="slide" data-section="Canvas do Projeto" data-title="Canvas do Projeto">
         <header class="slide-header" style="padding: 20px 44px 12px 44px;">
-          <span class="slide-header__num" style="font-size: 28px;">2</span>
+          <span class="slide-header__num" style="font-size: 28px;">4</span>
           <h2 class="slide-header__title" style="font-size: 32px;">Canvas do Projeto</h2>
         </header>
 
@@ -1212,45 +1277,71 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 10: PLANO TÉCNICO E ECONÔMICO (PÁGINA 1 DE 2)
+           SLIDE 8: PLANO TÉCNICO E ECONÔMICO (PÁGINA 1 DE 2)
            ================================================================= -->
       <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 1 de 2">
         <header class="slide-header">
-          <span class="slide-header__num">6</span>
+          <span class="slide-header__num">5</span>
           <h2 class="slide-header__title">Plano técnico e econômico</h2>
           <span class="slide-header__page">1 / 2</span>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ol class="slide-content-list slide-content-list--technical">
+            <li><strong>1. Mapeamento Territorial e Registro Cadastral Interno (Plus Codes e Geocrypto):</strong> A equipe de campo realiza o levantamento georreferenciado dos domicílios na Cidade Satélite Íris, atribuindo a cada unidade um código espacial aberto (Plus Code) vinculado a um registro criptográfico imutável (Geocrypto). Esse procedimento gera uma &quot;escritura digital&quot; de uso interno que comprova a localização e a ocupação do imóvel em áreas sem CEP oficial, servindo de base documental para as etapas seguintes.</li>
+            <li><strong>2. Triagem Socioeconômica e Enquadramento Jurídico:</strong> Por meio de atendimento presencial nos canais comunitários (Progen e associações de bairro), a equipe jurídica e social realiza a coleta documental dos moradores e avalia a renda familiar. O objetivo é enquadrar o domicílio na modalidade de Regularização Fundiária Urbana de Interesse Social (REURB-S — Lei Federal nº 13.465/2017, AL22), assegurando isenção de custas cartorárias e assistência jurídica e técnica gratuita (CF/88 — AL20; Lei nº 11.888/2008 — AL21).</li>
+            <li><strong>3. Vistoria Técnica e Conformação Edilícia (Planta e Habite-se / CCO):</strong> Profissionais de arquitetura e engenharia civil realizam a inspeção estrutural da moradia, elaboram a planta simplificada do imóvel e verificam a segurança construtiva e ambiental (considerando a Linha de Base Ambiental da região — AL8). Quando necessário, orientam adequações mínimas para a emissão do Certificado de Conclusão de Obra (CCO / Habite-se) ou para o enquadramento no Programa de Regularização Social de Construções Clandestinas e Irregulares de Campinas (LC Municipal nº 492/2024 — AL23), culminando na titulação da posse/propriedade.</li>
+          </ol>
         </div>
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 11: PLANO TÉCNICO E ECONÔMICO (PÁGINA 2 DE 2)
+           SLIDE 9: PLANO TÉCNICO E ECONÔMICO (PÁGINA 2 DE 2)
            ================================================================= -->
       <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 2 de 2">
         <header class="slide-header">
-          <span class="slide-header__num">6</span>
+          <span class="slide-header__num">5</span>
           <h2 class="slide-header__title">Plano técnico e econômico</h2>
           <span class="slide-header__page">2 / 2</span>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ol class="slide-content-list slide-content-list--technical" start="4">
+            <li><strong>4. Adequação das Instalações Elétricas Internas e Padrão de Entrada:</strong> A equipe de engenharia elétrica avalia a fiação interna e o ponto de entrega do domicílio, substituindo ligações precárias por um padrão de entrada seguro e conforme as normas técnicas da distribuidora e da REN ANEEL nº 1.000/2021 (AL24). Nessa fase, podem ser mobilizados recursos do Programa de Eficiência Energética (PEE — Lei nº 9.991/2000) para substituição de equipamentos ineficientes e redução de riscos de incêndios e choques elétricos.</li>
+            <li><strong>5. Ligação Regular à Rede e Inclusão em Programas Sociais e Geração Compartilhada:</strong> Com a documentação fundiária ou o protocolo oficial de regularização emitido pelo município, solicita-se à distribuidora a ligação nova e a titularidade da conta de luz em nome do morador. Simultaneamente, a família é encaminhada para atualização no CadÚnico, garantindo o acesso automático à Tarifa Social de Energia Elétrica (TSEE — Lei nº 12.212/2010) e à proteção contra corte para dependentes de equipamentos médicos (AL24). Com o medidor regularizado, o domicílio torna-se apto a receber créditos de energia solar compartilhada (Lei nº 14.300/2022 — AL19).</li>
+          </ol>
         </div>
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 12: CONCLUSÃO
+           SLIDE 10: VALORAÇÃO DO PROJETO
+           ================================================================= -->
+      <section class="slide" data-section="Valoração do projeto" data-title="Valoração do projeto">
+        <header class="slide-header">
+          <span class="slide-header__num">6</span>
+          <h2 class="slide-header__title">Valoração do projeto</h2>
+        </header>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--valuation">
+            <li>Serviço B2G: valoração manifestada em licitação com a promessa do ganho de direitos pela população e sua eventual contribuição econômica, para além da fiscal</li>
+            <li>Venda dos dados de consumo elétrico para universidades e distribuidoras de energia. Bancos de dados criam a vinculação extra-legal que permite a saída da invisibilidade</li>
+          </ul>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 11: CONCLUSÃO
            ================================================================= -->
       <section class="slide" data-section="Conclusão" data-title="Conclusão">
         <header class="slide-header">
           <span class="slide-header__num">7</span>
           <h2 class="slide-header__title">Conclusão</h2>
         </header>
-        <div class="slide-body slide-placeholder">
-          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        <div class="slide-body slide-body--content">
+          <ul class="slide-content-list slide-content-list--conclusion">
+            <li>A percepção de segurança é única e está associada à capcidade das pessoas de terem a certeza de que suas casas realmente são suas</li>
+          </ul>
         </div>
         <footer class="slide-footer"></footer>
       </section>
@@ -1264,7 +1355,7 @@
     <button type="button" id="navNext">Próximo →</button>
     <button type="button" id="navOverview">Slides (G)</button>
     <button type="button" id="navFullscreen">Tela Cheia (F)</button>
-    <span class="deck-controls__hint" id="navStatus">1 / 12</span>
+    <span class="deck-controls__hint" id="navStatus">1 / 11</span>
   </nav>
 
   <!-- Visão geral em grade -->
@@ -1400,7 +1491,11 @@
         themeClass: 'c-cost',
         gridClass: 'g-custos',
         items: [
-          'Salário, Transporte, Taxas Legais, Custos de reforma, Custos Operacionais (ex. Recursos-Chave).'
+          'Salário',
+          'Transporte',
+          'Taxas Legais',
+          'Custos de reforma',
+          'Custos Operacionais (ex. Recursos-Chave).'
         ],
         note: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Adicione aqui sua explicação sobre a estrutura de custos.'
       },
@@ -1450,8 +1545,8 @@
           footer.innerHTML = `
             <div class="slide-footer__track"><div class="slide-footer__fill" style="width:${pct}%"></div></div>
             <div class="slide-footer__left">
-              <span>Autor / Equipe</span>
-              <span>Nome do Projeto</span>
+              <span>FEEC-UNICAMP</span>
+              <span>Essa casa é minha</span>
             </div>
             <div class="slide-footer__right">
               <span>${sec}</span>
