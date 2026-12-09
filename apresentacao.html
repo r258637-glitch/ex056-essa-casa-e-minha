@@ -149,6 +149,14 @@
       line-height: 1.12;
     }
 
+    .slide-header__page {
+      margin-left: auto;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
     .slide-body {
       flex: 1;
       padding: 32px 56px 24px 56px;
@@ -156,6 +164,18 @@
       flex-direction: column;
       justify-content: center;
       min-height: 0;
+    }
+
+    .slide-placeholder {
+      justify-content: flex-start;
+    }
+
+    .placeholder-space {
+      flex: 1;
+      min-height: 0;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     /* --- Rodapé estilo Cookie Beamer (progresso + selo azul da página) --- */
@@ -1046,70 +1066,107 @@
             <div class="agenda-left__rule"></div>
           </div>
           <ol class="agenda-list">
-            <li><span class="agenda-list__num">1</span><span>Contexto e Desafio</span></li>
-            <li><span class="agenda-list__num">2</span><span>Canvas do Projeto</span></li>
-            <li><span class="agenda-list__num">3</span><span>Metodologia</span></li>
-            <li><span class="agenda-list__num">4</span><span>Impacto e Próximos Passos</span></li>
+            <li><span class="agenda-list__num">1</span><span>Motivação</span></li>
+            <li><span class="agenda-list__num">2</span><span>Objetivos</span></li>
+            <li><span class="agenda-list__num">3</span><span>Arcabouço legal</span></li>
+            <li><span class="agenda-list__num">4</span><span>Plano de negócios</span></li>
+            <li><span class="agenda-list__num">5</span><span>Canvas do Projeto</span></li>
+            <li><span class="agenda-list__num">6</span><span>Plano técnico e econômico</span></li>
+            <li><span class="agenda-list__num">7</span><span>Conclusão</span></li>
           </ol>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 3: DIVISÓRIA DE SEÇÃO 1
+           SLIDE 3: MOTIVAÇÃO
            ================================================================= -->
-      <section class="slide has-left-rail" data-section="Contexto" data-title="01 — Contexto e Desafio">
-        <div class="section-divider">
-          <div class="section-divider__num">1</div>
-          <h2 class="section-divider__title">Contexto e Desafio</h2>
-          <div class="section-divider__rule"><span></span></div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           SLIDE 4: PROBLEMA x SOLUÇÃO (Texto grande e conciso)
-           ================================================================= -->
-      <section class="slide" data-section="Contexto" data-title="Problema e Solução">
+      <section class="slide" data-section="Motivação" data-title="Motivação">
         <header class="slide-header">
           <span class="slide-header__num">1</span>
-          <h2 class="slide-header__title">Do desafio à solução</h2>
+          <h2 class="slide-header__title">Motivação</h2>
         </header>
-
-        <div class="slide-body">
-          <div class="cols-2">
-            <article class="big-block big-block--alert">
-              <div class="big-block__head">O Problema</div>
-              <div class="big-block__body">
-                <ul class="big-list">
-                  <li>Lorem ipsum dolor sit amet, consectetur.</li>
-                  <li>Adipiscing elit sed do eiusmod tempor.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="big-block big-block--success">
-              <div class="big-block__head">A Solução</div>
-              <div class="big-block__body">
-                <ul class="big-list">
-                  <li>Ut enim ad minim veniam, quis nostrud.</li>
-                  <li>Duis aute irure dolor in reprehenderit.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
         </div>
-
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 5: DECLARAÇÃO DE FOCO (Uma ideia por slide)
+           SLIDE 4: OBJETIVOS
            ================================================================= -->
-      <section class="slide slide-focus" data-section="Contexto" data-title="Mensagem Central">
-        <p class="slide-focus__text">Lorem ipsum dolor sit amet.</p>
+      <section class="slide" data-section="Objetivos" data-title="Objetivos">
+        <header class="slide-header">
+          <span class="slide-header__num">2</span>
+          <h2 class="slide-header__title">Objetivos</h2>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        </div>
+        <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 6: CANVAS DINÂMICO (Duplo clique para explicar cada bloco)
+           SLIDE 5: ARCABOUÇO LEGAL (PÁGINA 1 DE 2)
+           ================================================================= -->
+      <section class="slide" data-section="Arcabouço legal" data-title="Arcabouço legal — página 1 de 2">
+        <header class="slide-header">
+          <span class="slide-header__num">3</span>
+          <h2 class="slide-header__title">Arcabouço legal</h2>
+          <span class="slide-header__page">1 / 2</span>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: ARCABOUÇO LEGAL (PÁGINA 2 DE 2)
+           ================================================================= -->
+      <section class="slide" data-section="Arcabouço legal" data-title="Arcabouço legal — página 2 de 2">
+        <header class="slide-header">
+          <span class="slide-header__num">3</span>
+          <h2 class="slide-header__title">Arcabouço legal</h2>
+          <span class="slide-header__page">2 / 2</span>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: PLANO DE NEGÓCIOS (PÁGINA 1 DE 2)
+           ================================================================= -->
+      <section class="slide" data-section="Plano de negócios" data-title="Plano de negócios — página 1 de 2">
+        <header class="slide-header">
+          <span class="slide-header__num">4</span>
+          <h2 class="slide-header__title">Plano de negócios</h2>
+          <span class="slide-header__page">1 / 2</span>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8: PLANO DE NEGÓCIOS (PÁGINA 2 DE 2)
+           ================================================================= -->
+      <section class="slide" data-section="Plano de negócios" data-title="Plano de negócios — página 2 de 2">
+        <header class="slide-header">
+          <span class="slide-header__num">4</span>
+          <h2 class="slide-header__title">Plano de negócios</h2>
+          <span class="slide-header__page">2 / 2</span>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
+        </div>
+        <footer class="slide-footer"></footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 9: CANVAS DINÂMICO (Duplo clique para explicar cada bloco)
            ================================================================= -->
       <section class="slide" data-section="Modelo" data-title="Canvas do Projeto">
         <header class="slide-header" style="padding: 20px 44px 12px 44px;">
@@ -1155,115 +1212,47 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 7: METODOLOGIA EM 3 PASSOS
+           SLIDE 10: PLANO TÉCNICO E ECONÔMICO (PÁGINA 1 DE 2)
            ================================================================= -->
-      <section class="slide" data-section="Metodologia" data-title="Fluxo de Execução">
+      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 1 de 2">
         <header class="slide-header">
-          <span class="slide-header__num">3</span>
-          <h2 class="slide-header__title">Como o projeto opera</h2>
+          <span class="slide-header__num">6</span>
+          <h2 class="slide-header__title">Plano técnico e econômico</h2>
+          <span class="slide-header__page">1 / 2</span>
         </header>
-
-        <div class="slide-body">
-          <div class="flow-row">
-            <div class="flow-node is-highlight">
-              <div class="flow-node__step">Etapa 01</div>
-              <div class="flow-node__title">Lorem</div>
-              <p class="flow-node__desc">Ipsum dolor sit amet consectetur.</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node">
-              <div class="flow-node__step">Etapa 02</div>
-              <div class="flow-node__title">Ipsum</div>
-              <p class="flow-node__desc">Adipiscing elit sed do eiusmod.</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node">
-              <div class="flow-node__step">Etapa 03</div>
-              <div class="flow-node__title">Dolor</div>
-              <p class="flow-node__desc">Tempor incididunt ut labore.</p>
-            </div>
-          </div>
-
-          <p class="big-text" style="text-align: center; color: var(--ink-secondary);">
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-          </p>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
         </div>
-
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 8: IMPACTO E RESULTADOS (KPIs grandes + Tabela Booktabs limpa)
+           SLIDE 11: PLANO TÉCNICO E ECONÔMICO (PÁGINA 2 DE 2)
            ================================================================= -->
-      <section class="slide" data-section="Impacto" data-title="Resultados Esperados">
+      <section class="slide" data-section="Plano técnico e econômico" data-title="Plano técnico e econômico — página 2 de 2">
         <header class="slide-header">
-          <span class="slide-header__num">4</span>
-          <h2 class="slide-header__title">Impacto e metas principais</h2>
+          <span class="slide-header__num">6</span>
+          <h2 class="slide-header__title">Plano técnico e econômico</h2>
+          <span class="slide-header__page">2 / 2</span>
         </header>
-
-        <div class="slide-body">
-          <div class="cols-3">
-            <div class="slide-kpi">
-              <div class="slide-kpi__label">Meta 01</div>
-              <div class="slide-kpi__val">+000</div>
-              <p class="slide-kpi__desc">Lorem ipsum dolor sit amet.</p>
-            </div>
-            <div class="slide-kpi">
-              <div class="slide-kpi__label">Meta 02</div>
-              <div class="slide-kpi__val">100%</div>
-              <p class="slide-kpi__desc">Consectetur adipiscing elit.</p>
-            </div>
-            <div class="slide-kpi">
-              <div class="slide-kpi__label">Meta 03</div>
-              <div class="slide-kpi__val">12 m</div>
-              <p class="slide-kpi__desc">Sed do eiusmod tempor.</p>
-            </div>
-          </div>
-
-          <table class="slide-table">
-            <thead>
-              <tr>
-                <th>Frente</th>
-                <th>Entrega Chave</th>
-                <th class="num">Prazo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Fase 1</strong></td>
-                <td>Lorem ipsum dolor sit amet</td>
-                <td class="num">T1</td>
-              </tr>
-              <tr>
-                <td><strong>Fase 2</strong></td>
-                <td>Consectetur adipiscing elit</td>
-                <td class="num">T2</td>
-              </tr>
-              <tr>
-                <td><strong>Fase 3</strong></td>
-                <td>Ut enim ad minim veniam</td>
-                <td class="num">T3–T4</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
         </div>
-
         <footer class="slide-footer"></footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 9: ENCERRAMENTO (Cookie — Zero Decoração)
+           SLIDE 12: CONCLUSÃO
            ================================================================= -->
-      <section class="slide slide-closing" data-section="Encerramento" data-title="Obrigado">
-        <h2 class="closing-title">Obrigado</h2>
-        <p class="closing-sub">
-          Perguntas, sugestões e parcerias são bem-vindas.
-        </p>
-        <div class="closing-contact">
-          <strong>Nome Sobrenome</strong><br />
-          contato@projeto.org.br<br />
-          Instituição / Organização
+      <section class="slide" data-section="Conclusão" data-title="Conclusão">
+        <header class="slide-header">
+          <span class="slide-header__num">7</span>
+          <h2 class="slide-header__title">Conclusão</h2>
+        </header>
+        <div class="slide-body slide-placeholder">
+          <div class="placeholder-space" aria-label="Espaço reservado para conteúdo"></div>
         </div>
+        <footer class="slide-footer"></footer>
       </section>
 
     </main>
@@ -1275,7 +1264,7 @@
     <button type="button" id="navNext">Próximo →</button>
     <button type="button" id="navOverview">Slides (G)</button>
     <button type="button" id="navFullscreen">Tela Cheia (F)</button>
-    <span class="deck-controls__hint" id="navStatus">1 / 9</span>
+    <span class="deck-controls__hint" id="navStatus">1 / 12</span>
   </nav>
 
   <!-- Visão geral em grade -->

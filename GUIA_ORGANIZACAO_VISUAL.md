@@ -35,8 +35,8 @@ Nos elementos, usamos `background: var(--bg-paper);` e `color: var(--ink-primary
 O olho humano lê por contraste de **tamanho**, **peso** (`font-weight`) e **espaçamento**:
 - **Nos documentos A4 (`documento_principal.html` e `briefing.html`):**
   - Títulos de capa: `28pt` (`font-weight: 800`)
-  - Títulos de seção: `13pt–15pt` numerados (`01`, `02`...)
-  - Corpo de texto: `9.6pt–10.2pt` com `line-height: 1.48–1.58`
+  - Documento principal: capítulos em `18pt`, subseções em `14.5pt` e corpo em `12pt`.
+  - Briefing: títulos de seção em `13pt` e corpo em `9.6pt` para caber em duas páginas.
 - **Na apresentação (`apresentacao.html`):**
   - Projetores exigem **pouco texto e letra grande**: títulos em `36px–56px` e bullets em `25px–26px`, com no máximo 2–3 tópicos curtos por bloco.
 
@@ -65,6 +65,20 @@ O olho humano lê por contraste de **tamanho**, **peso** (`font-weight`) e **esp
   - `break-inside: avoid` impede que um cartão, tabela ou figura seja partido ao meio entre páginas.
   - `break-before: page` (classe `.page-break`) força uma seção a começar no topo de uma nova página.
 - **Cores fiéis no PDF:** `print-color-adjust: exact;` instrui o navegador a manter fundos e faixas coloridas (lembre-se também de marcar *"Gráficos de plano de fundo"* ao imprimir pelo Chrome/Edge).
+
+### F) Estrutura da apresentação
+
+A apresentação mantém uma capa e uma agenda, seguidas por dez páginas de conteúdo:
+
+1. Motivação (1 página)
+2. Objetivos (1 página)
+3. Arcabouço legal (2 páginas)
+4. Plano de negócios (2 páginas)
+5. Canvas do Projeto (1 página)
+6. Plano técnico e econômico (2 páginas)
+7. Conclusão (1 página)
+
+As páginas sem conteúdo usam o contêiner `div.slide-body.slide-placeholder`. Para preenchê-las, substitua apenas o conteúdo interno de `.placeholder-space`, mantendo o cabeçalho, o rodapé e a estrutura `<section class="slide">`. A página Canvas e seus dados são separados e devem ser alterados somente quando essa edição for solicitada.
 
 ---
 
