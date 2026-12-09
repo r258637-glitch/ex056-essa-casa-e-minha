@@ -37,6 +37,12 @@ body {
   -webkit-print-color-adjust: exact;
 }
 
+body.document-main {
+  --ink-primary: #000000;
+  --ink-secondary: #000000;
+  --ink-muted: #000000;
+}
+
 /* --- Barra superior apenas para visualização em tela (oculta no PDF) --- */
 .screen-toolbar {
   position: sticky;
@@ -315,6 +321,21 @@ p {
   color: var(--ink-secondary);
   margin: 0 0 10px 0;
   text-align: left;
+}
+
+.a4-flow p {
+  margin-bottom: 0.75em;
+  text-indent: 1.25cm;
+}
+
+.a4-flow p.enumeration-item {
+  margin-left: 12mm;
+  margin-bottom: 0.55em;
+  text-indent: 0;
+}
+
+.a4-flow p.figure-caption {
+  text-indent: 0;
 }
 
 ul.clean-list,
